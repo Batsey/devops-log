@@ -1,0 +1,37 @@
+Day · 8 Dec 2026 · itbox session 1
+
+DONE
+- Checked tools; installed ShellCheck
+- Quoting and $@ experiments, written myself
+- Created private itbox repo, cloned into ~
+- First itbox script: help, version, unknown → exit 2
+- ShellCheck clean, committed (100755), pushed
+
+NEW CONCEPTS
+- Unquoted $var gets split at spaces → many arguments
+- "$var" keeps it whole; '$var' is literal, no $ swap
+- On the command line, quotes glue words into one argument
+- $@ = all args separately, $# = count, $* = all as one string
+- "$@" to hand to a command, "$*" inside a sentence
+- case picks a branch by pattern; *) catches everything else
+- An exit code is what the script reports, not "did it run"
+- $? only holds the last command's code; check it after the script
+- Repo in ~ keeps the exec bit (100755); /mnt/c loses it
+
+NEW COMMANDS
+shellcheck FILE        check a script for bugs
+command -v NAME        where a program is (blank = not installed)
+rm -r DIR              delete a folder
+chmod 755 FILE         rwx for me, r-x for everyone else
+git clone <ssh link>   copy a GitHub repo here
+case "$1" in  x) ... ;;  *) ... ;;  esac
+exit 2                 usage error
+
+STILL SHAKY
+- Writing predictions BEFORE running
+- Need $ to read a variable (mkdir filname)
+- Command-line quotes vs quotes inside the script
+- Predicted exit 0 for an error
+
+NEXT
+- Wed 9: start LEARNING.md, then a real help screen (here-doc)
